@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>LinguaFlow | Professional Translator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f6f9fc 0%, #eef2f5 100%);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 1.5rem;
+    }
+
+    /* Main card container */
+    .translator-card {
+      max-width: 880px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(0px);
+      border-radius: 2rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.02), 0 8px 18px rgba(0, 0, 0, 0.05);
+      transition: all 0.2s ease;
+      overflow: hidden;
+    }
+
+    /* Header area */
+    .card-header {
+      padding: 1.5rem 2rem 0.75rem 2rem;
+      border-bottom: 1px solid #e9edf2;
+      background: #ffffff;
+    }
+
+    .card-header h1 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #1F2A3E, #2C3E66);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-header h1::before {
+      content: "🌐";
+      font-size: 1.7rem;
+      background: none;
+      -webkit-background-clip: unset;
+      color: #2c3e66;
+    }
+
+    .subhead {
+      color: #5b6e8c;
+      font-size: 0.85rem;
+      margin-top: 0.4rem;
+      font-weight: 450;
+    }
+
+    /* Main content padding */
+    .card-body {
+      padding: 2rem 2rem 2rem 2rem;
+    }
+
+    /* Textarea styling */
+    .input-group {
+      margin-bottom: 1.8rem;
+    }
+
+    .input-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.6rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #2c3e50;
+      letter-spacing: 0.3px;
+    }
+
+    .input-label span:first-child {
+      background: #eef2fa;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #1e3a6b;
+    }
+
+    .char-counter {
+      font-size: 0.7rem;
+      color: #7e8b9c;
+      background: #f8fafd;
+      padding: 0.2rem 0.5rem;
+      border-radius: 20px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 150px;
+      padding: 1rem 1.2rem;
+      font-size: 1rem;
+      font-family: 'Inter', monospace, 'SF Mono', system-ui;
+      line-height: 1.5;
+      background: #fefefe;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 1.2rem;
+      resize: vertical;
+      transition: all 0.2s;
+      color: #1e2a3e;
+      font-weight: 450;
+      outline: none;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    }
+
+    textarea:focus {
+      border-color: #3b6e9e;
+      box-shadow: 0 0 0 3px rgba(59, 110, 158, 0.15);
+      background: #ffffff;
+    }
+
+    /* language row */
+    .lang-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      background: #f9fbfd;
+      padding: 0.6rem 1rem;
+      border-radius: 1.5rem;
+      border: 1px solid #eef2f8;
+    }
+
+    .lang-icon {
+      font-size: 1.25rem;
+      font-weight: 500;
+      background: white;
+      padding: 0.3rem 0.8rem;
+      border-radius: 2rem;
+      color: #2c4c6e;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+
+    .select-wrapper {
+      flex: 1;
+      position: relative;
+    }
+
+    select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      font-family: 'Inter', system-ui;
+      background: white;
+      border: 1px solid #cfdfed;
+      border-radius: 1rem;
+      cursor: pointer;
+      color: #1f3a4b;
+      transition: all 0.2s;
+      outline: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%233f6b8c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 1rem;
+    }
+
+    select:hover {
+      border-color: #92b3cf;
+      background-color: #ffffff;
+    }
+
+    select:focus {
+      border-color: #3b6e9e;
+      box-shadow: 0 0 0 2px rgba(59, 110, 158, 0.2);
+    }
+
+    /* button */
+    .btn-translate {
+      background: #1e3b5c;
+      border: none;
+      width: 100%;
+      padding: 0.9rem 1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: 'Inter', system-ui;
+      color: white;
+      border-radius: 1.2rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      letter-spacing: 0.2px;
+      box-shadow: 0 4px 6px -2px rgba(0, 0, 0, 0.08);
+      margin-bottom: 1.8rem;
+    }
+
+    .btn-translate:hover {
+      background: #143047;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-translate:active {
+      transform: translateY(1px);
+    }
+
+    /* output section */
+    .output-section {
+      margin-top: 0.25rem;
+    }
+
+    .output-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .output-header h3 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #2c4a6e;
+      letter-spacing: -0.2px;
+      background: #eef2fa;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid #cbdde9;
+      padding: 0.25rem 0.8rem;
+      border-radius: 2rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #2f5e8c;
+      cursor: pointer;
+      transition: 0.15s;
+      font-family: inherit;
+    }
+
+    .copy-btn:hover {
+      background: #eef3fc;
+      border-color: #8bb3cf;
+    }
+
+    .output-box {
+      background: #ffffff;
+      border-radius: 1.2rem;
+      border: 1px solid #e9edf2;
+      padding: 1.2rem 1.4rem;
+      min-height: 130px;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #1f2f3e;
+      font-weight: 450;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+      transition: background 0.1s;
+      box-shadow: inset 0 1px 2px #00000004, 0 1px 0 #ffffff;
+      background: #fefeff;
+    }
+
+    .output-placeholder {
+      color: #9aaebf;
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    .error-message {
+      color: #c23d3d;
+      background: #fff5f5;
+      border-left: 3px solid #c23d3d;
+    }
+
+    /* status badge */
+    .status-badge {
+      font-size: 0.7rem;
+      margin-top: 1rem;
+      text-align: right;
+      color: #7c8ea0;
+      border-top: 1px solid #ecf1f6;
+      padding-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-note {
+      font-size: 0.7rem;
+    }
+
+    @media (max-width: 600px) {
+      .translator-card {
+        border-radius: 1.5rem;
+      }
+      .card-body {
+        padding: 1.5rem;
+      }
+      .lang-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .lang-icon {
+        text-align: center;
+      }
+      .btn-translate {
+        padding: 0.75rem;
+      }
+    }
+
+    /* subtle animation */
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(6px);}
+      100% { opacity: 1; transform: translateY(0);}
+    }
+    .output-box {
+      animation: fadeSlide 0.2s ease-out;
+    }
+  </style>
+</head>
+<body>
+
+<div class="translator-card">
+  <div class="card-header">
+    <h1>LinguaFlow</h1>
+    <div class="subhead">Precision translation · instant & reliable</div>
+  </div>
+
+  <div class="card-body">
+    <!-- Source text area -->
+    <div class="input-group">
+      <div class="input-label">
+        <span>📝 Source text (English)</span>
+        <span class="char-counter" id="charCount">0 characters</span>
+      </div>
+      <textarea id="sourceText" placeholder="Type or paste your text here...&#10;Example: Hello, how are you? I'm excited to translate professionally."></textarea>
+    </div>
+
+    <!-- Language selector row -->
+    <div class="lang-row">
+      <div class="lang-icon">🎯 Translate to</div>
+      <div class="select-wrapper">
+        <select id="toLang">
+          <option value="ta">Tamil (தமிழ்)</option>
+          <option value="hi">Hindi (हिन्दी)</option>
+          <option value="ru">Russian (Русский)</option>
+          <option value="ja">Japanese (日本語)</option>
+          <option value="fr" selected>French (Français)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Translate button -->
+    <button class="btn-translate" onclick="translateText()">
+      <span>✨</span> Translate now
+    </button>
+
+    <!-- Output section with copy -->
+    <div class="output-section">
+      <div class="output-header">
+        <h3>📖 Translated text</h3>
+        <button class="copy-btn" id="copyOutputBtn" onclick="copyTranslation()">Copy</button>
+      </div>
+      <div id="output" class="output-box">
+        <span class="output-placeholder">Translation will appear here...</span>
+      </div>
+    </div>
+    <div class="status-badge">
+      <span>🔒 Powered by Google Translate API</span>
+      <span class="footer-note">⚡ real-time · secure</span>
+    </div>
+  </div>
+</div>
+
+<script>
+    // DOM elements
+    const sourceTextarea = document.getElementById("sourceText");
+    const targetLangSelect = document.getElementById("toLang");
+    const outputDiv = document.getElementById("output");
+    const charCounterSpan = document.getElementById("charCount");
+
+    // Character counter update
+    function updateCharCount() {
+      const len = sourceTextarea.value.length;
+      charCounterSpan.innerText = len + " character" + (len !== 1 ? "s" : "");
+    }
+    sourceTextarea.addEventListener("input", updateCharCount);
+    updateCharCount(); // initial
+
+    // Helper to clean translation output (Google translate sometimes returns extra data)
+    // The Google Translate API returns a nested array: data[0] is array of sentence objects.
+    // Format: [["translated text", "source text", ...], ...] or simplified.
+    // We robustly extract the first segment.
+    function extractTranslatedText(apiData) {
+      try {
+        // Standard response for /translate_a/single: returns array [ [ ["translated", "source", ...] , ...], ,, ]
+        // Most reliable: apiData[0] is an array of segments. Each segment[0] is translated text.
+        if (Array.isArray(apiData) && apiData.length > 0) {
+          const firstSegmentArray = apiData[0];
+          if (Array.isArray(firstSegmentArray) && firstSegmentArray.length > 0) {
+            // Join all sentence parts to get full translation
+            let fullTranslation = "";
+            for (let i = 0; i < firstSegmentArray.length; i++) {
+              const segment = firstSegmentArray[i];
+              if (Array.isArray(segment) && segment.length >= 1 && typeof segment[0] === 'string') {
+                fullTranslation += segment[0];
+              } else if (typeof segment === 'string') {
+                fullTranslation += segment;
+              }
+            }
+            if (fullTranslation) return fullTranslation;
+            // fallback: try to get first element
+            if (firstSegmentArray[0] && firstSegmentArray[0][0]) return firstSegmentArray[0][0];
+          }
+          // Another pattern: some responses contain direct string in data[0][0][0]
+          if (apiData[0] && apiData[0][0] && apiData[0][0][0]) {
+            return apiData[0][0][0];
+          }
+        }
+        // if nothing found, throw
+        throw new Error("Could not parse translation");
+      } catch (e) {
+        console.warn("Parsing fallback", e);
+        return null;
+      }
+    }
+
+    // Main translation function with professional error handling
+    async function translateText() {
+      const text = sourceTextarea.value.trim();
+      const targetLang = targetLangSelect.value;
+
+      // Input validation
+      if (!text) {
+        // gentle but clear feedback
+        outputDiv.innerHTML = `<span class="output-placeholder" style="color:#c95a0f;">⚠️ Please enter text to translate.</span>`;
+        // also subtle highlight on textarea
+        sourceTextarea.style.borderColor = "#f0b37b";
+        setTimeout(() => {
+          sourceTextarea.style.borderColor = "#e2e8f0";
+        }, 1500);
+        return;
+      }
+      // Reset border style
+      sourceTextarea.style.borderColor = "#e2e8f0";
+
+      // Show loading state with subtle style
+      outputDiv.innerHTML = `<span style="display: flex; align-items:center; gap:8px;"><span class="loading-spinner" style="display:inline-block; width:14px; height:14px; border:2px solid #cbdde9; border-top-color:#2c6e9e; border-radius:50%; animation: spin 0.7s linear infinite;"></span> Translating...</span>`;
+      // Add dynamic keyframes if not present
+      if (!document.querySelector('#spinnerKeyframe')) {
+        const styleSheet = document.createElement("style");
+        styleSheet.id = "spinnerKeyframe";
+        styleSheet.textContent = `@keyframes spin { to { transform: rotate(360deg); } }`;
+        document.head.appendChild(styleSheet);
+      }
+
+      try {
+        // Google Translate endpoint (free, reliable for demo/professional usage)
+        // Using 'en' as source language auto-detect is default but we specify sl=en to be explicit.
+        // For better robustness, we use sl=auto? Actually google API uses sl parameter. 'auto' works but let's keep 'en'
+        // but to allow auto-detection from English only we keep sl=en. However if user inputs other language? but spec shows English source
+        // For true professional, we keep sl=en (source language English)
+        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${targetLang}&dt=t&q=${encodeURIComponent(text)}`;
+        
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 12000); // 12 sec timeout
+        
+        const response = await fetch(url, {
+          signal: controller.signal,
+          headers: {
+            'Accept': 'application/json',
+          }
+        });
+        clearTimeout(timeoutId);
+        
+        if (!response.ok) {
+          throw new Error(`HTTP error ${response.status}: Service unavailable`);
+        }
+        
+        const data = await response.json();
+        
+        // Extract translated text from complex Google response
+        const translatedText = extractTranslatedText(data);
+        
+        if (!translatedText || translatedText.length === 0) {
+          throw new Error("Empty translation result");
+        }
+        
+        // Success: display clean translation
+        outputDiv.innerHTML = `<span style="color:#1e2f3c;">${escapeHtml(translatedText)}</span>`;
+        
+        // Optional: add subtle success effect on output box
+        outputDiv.style.transition = "background 0.2s";
+        outputDiv.style.background = "#f6fef7";
+        setTimeout(() => { outputDiv.style.background = "#fefeff"; }, 300);
+        
+      } catch (error) {
+        console.error("Translation error:", error);
+        let errorMsg = "Unable to connect to translation service. ";
+        if (error.name === 'AbortError') {
+          errorMsg = "Request timeout. Please check your internet and try again.";
+        } else if (error.message.includes("HTTP")) {
+          errorMsg = "Translation API temporarily unavailable. Please try again later.";
+        } else {
+          errorMsg = "Translation failed. Please verify your input and try again.";
+        }
+        outputDiv.innerHTML = `<span style="color:#bc3f2e; display:flex; gap:6px; align-items:center;">⚠️ ${escapeHtml(errorMsg)}</span>`;
+        // add error class for styling
+        outputDiv.classList.add("error-message");
+        setTimeout(() => outputDiv.classList.remove("error-message"), 2000);
+      }
+    }
+    
+    // Simple XSS prevention helper
+    function escapeHtml(str) {
+      if (!str) return "";
+      return str.replace(/[&<>]/g, function(m) {
+        if (m === '&') return '&amp;';
+        if (m === '<') return '&lt;';
+        if (m === '>') return '&gt;';
+        return m;
+      }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+        return c;
+      });
+    }
+    
+    // Copy translated text to clipboard with modern API
+    async function copyTranslation() {
+      // Get actual translation text (remove any extra span styling)
+      const outputElement = document.getElementById("output");
+      let textToCopy = "";
+      // Extract plain text content
+      if (outputElement.innerText && !outputElement.innerText.includes("Translation will appear here") && !outputElement.innerText.includes("Translate") && outputElement.innerText !== "Translating...") {
+        textToCopy = outputElement.innerText;
+      } else {
+        // if placeholder or error message, ignore but also we can detect if it's real translation
+        const rawText = outputElement.innerText;
+        if (rawText && !rawText.includes("Translation will appear") && !rawText.includes("Translating...") && !rawText.includes("Unable to connect") && !rawText.includes("Translation failed") && !rawText.includes("Please enter text")) {
+          textToCopy = rawText;
+        } else {
+          // fallback: maybe try to grab any meaningful text excluding error-like
+          const possibleTranslation = outputElement.querySelector('span')?.innerText;
+          if (possibleTranslation && !possibleTranslation.includes("⚠️") && possibleTranslation.length > 1) {
+            textToCopy = possibleTranslation;
+          } else {
+            // user feedback
+            alert("No translated text to copy. Please translate something first.");
+            return;
+          }
+        }
+      }
+      
+      if (!textToCopy || textToCopy.trim() === "" || textToCopy.includes("Translation will appear")) {
+        alert("Nothing to copy. Please run a translation first.");
+        return;
+      }
+      
+      try {
+        await navigator.clipboard.writeText(textToCopy.trim());
+        // visual feedback
+        const copyBtn = document.getElementById("copyOutputBtn");
+        const originalText = copyBtn.innerText;
+        copyBtn.innerText = "✓ Copied!";
+        copyBtn.style.background = "#e2f0e6";
+        copyBtn.style.borderColor = "#8fc5a5";
+        setTimeout(() => {
+          copyBtn.innerText = originalText;
+          copyBtn.style.background = "transparent";
+          copyBtn.style.borderColor = "#cbdde9";
+        }, 1500);
+      } catch (err) {
+        console.error("Clipboard error: ", err);
+        alert("Unable to copy. Manual copy may work.");
+      }
+    }
+    
+    // Also allow pressing Enter (Ctrl+Enter) for quick translation inside textarea
+    sourceTextarea.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        e.preventDefault();
+        translateText();
+      }
+    });
+    
+    // Optional: auto-detect and update character count on paste
+    sourceTextarea.addEventListener("paste", () => {
+      setTimeout(updateCharCount, 10);
+    });
+    
+    // Ensure initial output style is clean
+    window.addEventListener("DOMContentLoaded", () => {
+      updateCharCount();
+      // set default language selection visible
+      const defaultLang = targetLangSelect.value;
+      // if needed we can prepare anything but output placeholder is fine.
+    });
+  </script>
+</body>
+</html>
+```
+    
+
+  
+  <script>
+    async function translateText() {
+      const text = document.getElementById("sourceText").value;
+      const targetLang = document.getElementById("toLang").value;
+
+      if (!text) {
+        alert("Enter text first!");
+        return;
+      }
+
+      document.getElementById("output").innerText = "Translating...";
+
+      try {
+        const response = await fetch(
+          "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl="
+          + targetLang +
+          "&dt=t&q=" + encodeURIComponent(text)
+        );
+
+        const data = await response.json();
+
+        // Extract translated text
+        const translated = data[0][0][0];
+
+        document.getElementById("output").innerText = translated;
+
+      } catch (error) {
+        document.getElementById("output").innerText = "Error!";
+        console.error(error);
+      }
+    }
+  </script>
